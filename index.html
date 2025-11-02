@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Navbar</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+  <nav class="bg-white shadow-md fixed w-full top-0 left-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <div class="flex items-center">
+          <h1 class="text-2xl font-semibold text-gray-800">Brand</h1>
+        </div>
+        <div class="md:hidden">
+          <button id="menu-btn" class="focus:outline-none">
+            <svg class="w-7 h-7 text-gray-800" fill="none" stroke="currentColor" stroke-width="2"
+              viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+        <div id="menu" class="hidden md:flex space-x-8 text-gray-700 font-medium">
+          <a href="#" class="hover:text-blue-600 transition">Home</a>
+          <a href="#" class="hover:text-blue-600 transition">About</a>
+          <a href="#" class="hover:text-blue-600 transition">Services</a>
+          <a href="#" class="hover:text-blue-600 transition">Contact</a>
+        </div>
+      </div>
+    </div>
+    <div id="mobile-menu" class="md:hidden hidden bg-white shadow-inner">
+      <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 transition">Home</a>
+      <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 transition">About</a>
+      <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 transition">Services</a>
+      <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 transition">Contact</a>
+    </div>
+  </nav>
+
+  <script>
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      mobileMenu.classList.toggle('animate-slide');
+    });
+  </script>
+  <style>
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-slide {
+      animation: slideDown 0.3s ease forwards;
+    }
+  </style>
+
+  <div class="pt-24 text-center">
+    <h2 class="text-3xl font-semibold text-gray-800">Responsive Navbar </h2>
+    <p class="text-gray-600 mt-2">Resize the window to see the mobile menu behavior.</p>
+  </div>
+
+</body>
+</html>
